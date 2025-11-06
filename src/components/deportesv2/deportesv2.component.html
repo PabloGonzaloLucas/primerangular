@@ -1,0 +1,64 @@
+<div>
+  <h1>@Deportes V2 2025</h1>
+  <ul>
+    @for(num of numeros; track num){
+      @if (num % 2 == 0){
+        <li class="par">{{num}}</li>
+      }
+      @else{
+        <li class="impar">{{num}}</li>
+      }
+    }
+  </ul>
+
+  <ul>
+    @for(sport of sports; track sport; let i = $index){
+      <li>Index {{i}}, {{sport}}</li>
+    }@empty {
+      <li>Sin elementos</li>
+    }
+    <!-- <li *ngFor="let num of numeros"
+    [class.par]="num % 2 == 0"
+    [class.impar]="num % 2 == 1"
+    >
+      {{num}}
+    </li> -->
+    <!-- <li *ngFor="let num of numeros"
+    [class.style]="num % 2 == 0 ? 'green': 'red'"
+    >
+      {{num}}
+    </li> -->
+  </ul>
+  <h1>Numero de deportes: {{sports.length}}</h1>
+  <div *ngIf="sports.length <= 5; then condicionTRUE; else condicionelse">
+    <p style="color:red">Tienes menos de 5 deportes</p>
+  </div>
+
+  <ng-template #condicionTRUE>
+    <p style="color: red;">
+      Tenemos menos de 5 deportes!!!
+    </p>
+  </ng-template>
+  <ng-template #condicionelse>
+    <p style="color: blue;">
+      Tenemos mas de 5 deportes!!!
+    </p>
+  </ng-template>
+  <!-- <div *ngIf="sports.length < 5; else condicionelse">
+    <p style="color:red">Tienes menos de 5 deportes</p>
+  </div>
+
+  <ng-template #condicionelse>
+    <p style="color: blue;">
+      Tenemos mas de 5 deportes!!!
+    </p>
+  </ng-template> -->
+
+
+  <p>El primer deporte es {{sports[0]}}</p>
+  <ul>
+    <li *ngFor="let deporte of sports; let i = index">
+      Index: {{i}}, Deporte: {{deporte}}
+    </li>
+  </ul>
+</div>

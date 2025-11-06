@@ -1,0 +1,30 @@
+<div>
+  <h1>Tabla de multiplicar</h1>
+  <form #formTabla="ngForm" (ngSubmit)="generarTabla()">
+    <label>Introduzca numero</label><br>
+    <input type="text" name="cajanumero" #cajanumero="ngModel" [(ngModel)]="num">
+    <button>Crear</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Operacion</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- @for(resultado of numeros; track resultado; let i = $index){
+        <tr>
+          <td>{{i+1}}*{{num}}</td>
+          <td>{{resultado}}</td>
+        </tr>
+      } -->
+
+      <tr *ngFor="let resultado of numeros; let i = index">
+        <td>{{i+1}}*{{num}}</td>
+        <td>{{resultado}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
